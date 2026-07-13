@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Co-Creation Darkroom | WHY Archive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .font-serif-tc { font-family: 'Noto Serif TC', serif; }
+        .font-mono-archive { font-family: 'Space Mono', monospace; }
+        html { scroll-behavior: smooth; }
+        .fade-in-up { animation: fadeInUp 1.5s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        input[type="file"] { display: none; }
+        
+        /* 隱藏原生下拉箭頭，因為我們現在點擊框框任何地方都會自動展開 */
+        input::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; width: 100%; height: 100%; position: absolute; left: 0; top: 0;}
+    </style>
+</head>
+<body class="bg-[#070911] text-zinc-300 antialiased selection:bg-amber-500/30 min-h-screen flex flex-col">
+
+    <!-- 導航列 -->
+    <nav class="w-full z-50 px-6 md:px-12 py-8 flex justify-between items-center font-mono-archive text-xs tracking-[0.2em] text-zinc-400 border-b border-zinc-900">
+        <a href="atlas.html" class="hover:text-amber-400 transition-colors flex items-center gap-2"><span>← RETURN TO MATRIX</span></a>
+        <div class="hidden md:block text-zinc-600">DARKROOM // CO-CREATION (共創暗房)</div>
+    </nav>
+
+    <main class="flex-grow px-6 md:px-12 py-12 max-w-[1400px] mx-auto w-full fade-in-up">
+        
+        <header class="max-w-3xl mb-12 border-l-2 border-amber-600/50 pl-8">
+            <h1 class="text-3xl md:text-4xl font-serif-tc text-zinc-100 tracking-widest mb-4">共 創 暗 房</h1>
+            <p class="font-mono-archive text-amber-600/80 tracking-[0.3em] text-xs mb-6 uppercase">Visual Ethnography Generator</p>
+            <p class="font-serif-tc text-base leading-relaxed text-zinc-400">
+                展覽不應止於單向的凝視。在這裡，你可以上傳一張屬於你自己的城市碎片，寫下當時的感知。系統會為你生成一張帶有 WHY ARCHIVE 策展印記的專屬視覺檔案卡。
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+            
+            <!-- 左側：控制台 -->
+            <div class="lg:col-span-5 space-y-8 bg-zinc-900/30 p-8 border border-zinc-800/50 rounded-sm">
+                
+                <!-- 1. 上傳照片 -->
+                <div>
+                    <label class="block font-mono-archive text-xs tracking-[0.2em] text-zinc-500 mb-3 uppercase">01 // Upload Fragment (上傳碎片)</label>
+                    <label class="flex items-center justify-center w-full h-24 px-4 transition bg-zinc-900/50 border-2 border-zinc-800 border-dashed rounded-sm appearance-none cursor-pointer hover:border-amber-600/50 hover:bg-zinc-800/50 focus:outline-none">
+                        <span class="flex items-center space-x-2">
+                            <span class="font-serif-tc text-zinc-400 text-sm">點擊上傳你的照片</span>
+                        </span>
+                        <input type="file" id="imageInput" accept="image/*" onchange="loadImage(event)" />
+                    </label>
+                </div>
+
+                <!-- 2. 選擇城市坐標 (升級版：一鍵無痛下拉) -->
+                <div class="relative">
+                    <label class="block font-mono-archive text-xs tracking-[0.2em] text-zinc-500 mb-3 uppercase">02 // Coordinates (坐標)</label>
+                    <p class="text-[10px] text-amber-600/60 font-serif-tc mb-2">點擊輸入框即可查看所有城市，或直接打字輸入。</p>
+                    
+                    <!-- 核心魔法：onfocus="this.value=''; updateCard()" 點擊瞬間清空，釋放完整下拉清單 -->
+                    <input type="text" id="cityInput" list="cityList" placeholder="點擊下拉選擇... (預設: 河南 HENAN)" 
+                           class="relative w-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-serif-tc rounded-sm focus:ring-amber-500 focus:border-amber-500 block p-3 placeholder-zinc-600 outline-none cursor-pointer" 
+                           onfocus="this.value=''; updateCard(); try{this.showPicker();}catch(e){}" oninput="updateCard()" value="">
+                    
+                    <datalist id="cityList">
+                        <!-- 館長軌跡 (強制排序前列) -->
+                        <option value="河南 HENAN">
+                        <option value="汕尾 SHANWEI">
+                        <option value="廣州 GUANGZHOU">
+                        <option value="深圳 SHENZHEN">
+                        <option value="香港 HONG KONG">
+                        <option value="桂林 GUILIN">
+                        
+                        <!-- 擴展版圖：高原、大漠與邊城 -->
+                        <option value="西寧 XINING">
+                        <option value="拉薩 LHASA">
+                        <option value="烏魯木齊 URUMQI">
+                        <option value="張掖 ZHANGYE">
+                        <option value="稻城亞丁 DAOCHENG YADING">
+                        <option value="延吉 YANJI">
+                        
+                        <!-- 擴展版圖：西南與雲貴 -->
+                        <option value="昆明 KUNMING">
+                        <option value="大理 DALI">
+                        <option value="楚雄 CHUXIONG">
+                        <option value="普洱 PU'ER">
+                        <option value="西雙版納 XISHUANGBANNA">
+                        <option value="成都 CHENGDU">
+                        <option value="重慶 CHONGQING">
+                        
+                        <!-- 擴展版圖：中原與晉地 -->
+                        <option value="駐馬店 ZHUMADIAN">
+                        <option value="太原 TAIYUAN">
+                        <option value="大同 DATONG">
+                        <option value="西安 XI'AN">
+                        <option value="武漢 WUHAN">
+                        <option value="長沙 CHANGSHA">
+                        
+                        <!-- 擴展版圖：沿海與島嶼 -->
+                        <option value="海口 HAIKOU">
+                        <option value="三亞 SANYA">
+                        <option value="廈門 XIAMEN">
+                        <option value="青島 QINGDAO">
+                        <option value="北京 BEIJING">
+                        <option value="上海 SHANGHAI">
+                        <option value="天津 TIANJIN">
+                        <option value="杭州 HANGZHOU">
+                        <option value="南京 NANJING">
+                        <option value="蘇州 SUZHOU">
+                        <option value="哈爾濱 HARBIN">
+                        <option value="澳門 MACAU">
+                        <option value="台北 TAIPEI">
+                        
+                        <!-- 亞洲/東南亞 -->
+                        <option value="加德滿都 KATHMANDU">
+                        <option value="馬尼拉 MANILA">
+                        <option value="宿霧 CEBU">
+                        <option value="馬六甲 MALACCA">
+                        <option value="檳城 PENANG">
+                        <option value="吉隆坡 KUALA LUMPUR">
+                        <option value="巴厘島 BALI">
+                        <option value="雅加達 JAKARTA">
+                        <option value="東京 TOKYO">
+                        <option value="大阪 OSAKA">
+                        <option value="京都 KYOTO">
+                        <option value="首爾 SEOUL">
+                        <option value="曼谷 BANGKOK">
+                        <option value="清邁 CHIANG MAI">
+                        <option value="布吉島 PHUKET">
+                        <option value="新加坡 SINGAPORE">
+                        <option value="胡志明市 HO CHI MINH CITY">
+                        <option value="河內 HANOI">
+                    </datalist>
+                </div>
+
+                <!-- 3. 輸入詩意文本與靈感按鈕 -->
+                <div>
+                    <div class="flex justify-between items-end mb-3">
+                        <label class="block font-mono-archive text-xs tracking-[0.2em] text-zinc-500 uppercase">03 // Observation (凝視與失語)</label>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <button onclick="applyTemplate('city')" class="text-[10px] font-mono-archive tracking-widest px-3 py-1 bg-zinc-800/50 hover:bg-amber-600/20 text-zinc-400 hover:text-amber-500 border border-zinc-700 transition-colors">[ 城市與巨物 ]</button>
+                        <button onclick="applyTemplate('nature')" class="text-[10px] font-mono-archive tracking-widest px-3 py-1 bg-zinc-800/50 hover:bg-amber-600/20 text-zinc-400 hover:text-amber-500 border border-zinc-700 transition-colors">[ 景觀與自然 ]</button>
+                        <button onclick="applyTemplate('people')" class="text-[10px] font-mono-archive tracking-widest px-3 py-1 bg-zinc-800/50 hover:bg-amber-600/20 text-zinc-400 hover:text-amber-500 border border-zinc-700 transition-colors">[ 人與痕跡 ]</button>
+                    </div>
+
+                    <textarea id="textInput" rows="4" placeholder="寫下你按下快門那一刻的感受、天氣、或是一段漫無目的的囈語..." class="w-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-serif-tc leading-loose rounded-sm focus:ring-amber-500 focus:border-amber-500 block p-3 placeholder-zinc-700 outline-none resize-none" oninput="updateCard()">時間在這裡被黃土掩埋，
+又在季風中重新生長。</textarea>
+                </div>
+
+                <!-- 4. 署名 (同步升級：一鍵無痛輸入) -->
+                <div>
+                    <label class="block font-mono-archive text-xs tracking-[0.2em] text-zinc-500 mb-3 uppercase">04 // Observer (記錄者)</label>
+                    <input type="text" id="authorInput" placeholder="點擊輸入名字... (預設: 匿名觀察者)" 
+                           class="w-full bg-zinc-900 border border-zinc-800 text-zinc-300 text-sm font-serif-tc rounded-sm focus:ring-amber-500 focus:border-amber-500 block p-3 placeholder-zinc-600 outline-none cursor-pointer" 
+                           onfocus="this.value=''; updateCard()" oninput="updateCard()" value="">
+                </div>
+
+                <button onclick="downloadCard()" class="w-full bg-amber-600/20 hover:bg-amber-600/40 text-amber-500 border border-amber-600/50 font-mono-archive tracking-widest text-xs py-4 transition-all duration-300 mt-8">
+                    [ 生成並保存檔案 / GENERATE ]
+                </button>
+                <p class="text-[10px] text-zinc-600 font-serif-tc text-center">所有生成均在你的本地瀏覽器完成，不會上傳至伺服器，保護隱私。</p>
+            </div>
+
+            <!-- 右側：預覽區 -->
+            <div class="lg:col-span-7 flex justify-center lg:justify-end">
+                <div id="captureCard" class="relative w-full max-w-[450px] aspect-[4/5] bg-zinc-900 overflow-hidden border border-zinc-800 shadow-2xl shadow-black">
+                    <img id="cardImage" src="https://images.unsplash.com/photo-1555581122-1bc632a41d01?auto=format&fit=crop&w=800&q=80" alt="Preview" class="absolute inset-0 w-full h-full object-cover filter contrast-110 grayscale" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+                    <div class="absolute inset-0 p-8 flex flex-col justify-between z-20">
+                        <div class="flex justify-between items-start">
+                            <div class="font-mono-archive text-[10px] tracking-[0.3em] text-amber-500/90 border-l border-amber-500/50 pl-2">
+                                WHY ARCHIVE <br>
+                                <span class="text-zinc-400">CO-CREATION</span>
+                            </div>
+                            <div id="cardDate" class="font-mono-archive text-[9px] tracking-widest text-zinc-500">2026.XX.XX</div>
+                        </div>
+                        <div class="space-y-4">
+                            <div id="cardCity" class="font-mono-archive text-[10px] tracking-[0.4em] text-zinc-400 uppercase">河南 HENAN</div>
+                            <div id="cardText" class="font-serif-tc text-lg text-zinc-100 leading-loose tracking-wide">
+                                時間在這裡被黃土掩埋，<br>又在季風中重新生長。
+                            </div>
+                            <div class="flex items-center gap-4 pt-4 border-t border-zinc-700/50">
+                                <span class="font-mono-archive text-[9px] tracking-widest text-zinc-500">OBSERVER:</span>
+                                <span id="cardAuthor" class="font-serif-tc text-sm text-amber-100/80 tracking-wider">匿名觀察者</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-zinc-900 text-center mt-20">
+        <p class="font-mono-archive text-[10px] text-zinc-700 tracking-[0.2em]">© 2026 THE WHY ARCHIVE. CO-CREATION SYSTEM.</p>
+    </footer>
+
+    <script>
+        const today = new Date();
+        const dateString = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+        document.getElementById('cardDate').innerText = dateString;
+
+        // 靈感模版文本庫
+        const templates = {
+            city: "巨物之下的陰影，\n是我在這個城市裡唯一的庇護所。",
+            nature: "千萬年的地貌恆定不變，\n而凝視它的目光卻瞬息萬變。",
+            people: "肉身在狹縫中擦肩而過，\n留下無聲的失語與漫長的餘溫。"
+        };
+
+        function applyTemplate(type) {
+            const textArea = document.getElementById('textInput');
+            textArea.value = templates[type];
+            updateCard();
+            textArea.classList.add('bg-amber-900/20');
+            setTimeout(() => { textArea.classList.remove('bg-amber-900/20'); }, 300);
+        }
+
+        function loadImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('cardImage');
+                    img.src = e.target.result;
+                    img.classList.remove('grayscale');
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 智慧卡片更新邏輯（支援空白狀態自動替補預設值）
+        function updateCard() {
+            // 讀取輸入框的值，如果為空，則使用預設值
+            const cityValue = document.getElementById('cityInput').value.trim();
+            document.getElementById('cardCity').innerText = (cityValue ? cityValue : '河南 HENAN').toUpperCase();
+            
+            const textValue = document.getElementById('textInput').value;
+            document.getElementById('cardText').innerHTML = textValue.replace(/\n/g, '<br>');
+            
+            const authorValue = document.getElementById('authorInput').value.trim();
+            document.getElementById('cardAuthor').innerText = authorValue ? authorValue : '匿名觀察者';
+        }
+
+        function downloadCard() {
+            const card = document.getElementById('captureCard');
+            window.scrollTo(0, 0);
+            html2canvas(card, {
+                scale: 3,
+                backgroundColor: "#000000",
+                useCORS: true
+            }).then(canvas => {
+                const authorForFileName = document.getElementById('authorInput').value.trim() || '匿名觀察者';
+                const link = document.createElement('a');
+                link.download = `WHY_Archive_${authorForFileName}.jpg`;
+                link.href = canvas.toDataURL('image/jpeg', 0.9);
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
